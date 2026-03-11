@@ -1,0 +1,1911 @@
+=== 2.pdf ===
+--- Page 1 ---
+WEB TASARIMI VE
+PROGRAMLAMA
+LAB-2:
+Semantik HTML5 · Erişilebilirlik (a11y) · Form Temelleri
+İçindekiler
+1 LAB-2 Öğrenme Hedefleri 3
+2 Semantik HTML5 Nedir? 3
+2.1 Neden Semantik HTML Kullanmalıyız? . . . . . . . . . . . . . . . . . . . . 4
+3 Semantik HTML5 Etiketleri 5
+4 Erişilebilirlik (a11y) Nedir? 7
+5 Heading Hiyerarşisi ve Alt Metin 7
+5.1 Heading Hiyerarşisi . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5.2 Alt Metin (alt Attribute) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+6 ARIA Öznitelikleri ve Klavye Gezinme 10
+6.1 ARIA Nedir? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+6.2 Tab ile Gezinme (Keyboard Navigation) . . . . . . . . . . . . . . . . . . . 10
+7 Form Elemanları ve Label İlişkisi 11
+7.1 Label İlişkisi: Neden Kritik? . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+8 Form Doğrulama ve Hata Mesajları 13
+9 Uygulama: Kişisel Portföy Sayfası 16
+10 Lighthouse ile Erişilebilirlik Testi 18
+11 Git İş Akışı ve Teslim 20
+12 Teslim Kontrol Listesi ve Değerlendirme Rubriği 21
+12.1 Değerlendirme Rubriği . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+13 Kendini Test Et 22
+1
+--- Page 2 ---
+Web Tasarımı ve Programlama LAB-2
+14 Ek Kaynaklar ve İleri Okuma 22
+2
+--- Page 3 ---
+Web Tasarımı ve Programlama LAB-2
+1 LAB-2 Öğrenme Hedefleri
+İlk laboratuvarda geliştirme ortamını kurmuş, Git iş akışını öğrenmiş ve ilk React pro-
+jeni oluşturmuştun. Artık araçlar hazır; şimdi sıra web sayfalarının temelini doğru
+atmaya geldi.
+Bu laboratuvarda HTML’i “sadece çalışsın” yaklaşımıyla değil, anlamlı (semantik), eri-
+şilebilir (accessible) ve kullanıcı dostu biçimde yazmayı öğreneceksin. Ayrıca form-
+larla kullanıcıdan veri toplamayı, bu verileri doğrulamayı (validation) ve hata mesajlarını
+yönetmeyi pratiğe dökeceksin.
+Bu laboratuvarın sonunda aşağıdaki becerilere sahip olacaksın:
+1. Semantik HTML5 etiketlerini doğru kullanmak: <header>, <nav>, <main>,
+<section>, <article>, <footer> gibi yapısal etiketleri yerinde ve amacına uygun
+kullanmak.
+2. Erişilebilirlik (a11y) ilkelerini uygulamak: Alt metin, heading hiyerarşisi, tab
+ile gezinme, ARIA öznitelikleri gibi temel erişilebilirlik pratiklerini benimsemek.
+3. Form elemanlarını doğru yapılandırmak: <input>, <label>, <textarea>, <select>
+gibi form bileşenlerini birbirine bağlı ve erişilebilir şekilde kullanmak.
+4. Form doğrulama ve hata mesajlarını yönetmek: HTML5 yerleşik doğrulama
+özniteliklerini ( required, pattern, minlength) kullanmak ve hata mesajı alanlarını
+hazırlamak.
+5. Kişisel portföy sayfası oluşturmak: Semantik HTML ile tek sayfalık bir kişisel
+tanıtım sayfası ve iletişim formu geliştirmek.
+6. Lighthouse ile erişilebilirlik testi yapmak: Chrome DevTools içindeki Lightho-
+use aracını çalıştırıp erişilebilirlik puanını 90+ hedefine ulaştırmak.
+Benzetme ile Anlama
+LAB-1’de inşaat aletlerini hazırlamıştık. Şimdi binanın temelini atıyoruz. Temeli “be-
+tona karıştırdık, dümdüz döktük” diye bırakmazsın — demirlerin doğru yerleştiril-
+mesi, su yalıtımı, zemin etüdü gerekir. Semantik HTML ve erişilebilirlik de tam bu-
+dur: Dışarıdan görünmez ama sağlamlığı ve kaliteyi belirler. Temeli yanlış atarsan,
+üzerine ne kadar güzel bina yaparsan yap, eninde sonunda çatlar.
+Sırada Ne Var?
+Hedeflerimiz belirlendi. İlk adım olarak “semantik HTML” kavramını tanıyalım:
+HTML etiketlerini neden rastgele değil, anlamlarına göre kullanmamız gerektiğini
+görelim.
+2 Semantik HTML5 Nedir?
+HTML etiketi yazdığında aslında tarayıcıya ve diğer yazılımlara (arama motorları, ekran
+okuyucular, tarayıcı eklentileri) “bu içerik ne tür bir şey” diye söylemiş olursun. Semantik
+HTML, bu söylemeyi doğru ve anlamlı yapma sanatıdır.
+3
+--- Page 4 ---
+Web Tasarımı ve Programlama LAB-2
+Teorik Arka Plan
+Semantik kelimesi “anlamla ilgili” demektir. Semantik HTML, bir HTML etiketinin
+içeriğin ne olduğunu tanımlaması anlamına gelir — sadece nasıl göründüğünü
+değil.
+Semantik olmayan (non-semantic) yaklaşım:
+1 <div class = " header ">
+2 <div class = " navigation " >... </ div >
+3 </ div >
+4 <div class = " content " >... </ div >
+5 <div class = " footer " >... </ div >
+Yukarıdaki kodda tarayıcı, arama motoru veya ekran okuyucu “header”, “navigation”
+veya “footer” yazdığını anlamaz. Bunlar sadece class isimleri — birer metin.
+Semantik yaklaşım:
+1 <header >
+2 <nav >... </ nav >
+3 </ header >
+4 <main >... </ main >
+5 <footer >... </ footer >
+Burada etiketin kendisi anlamı taşır. Tarayıcı, arama motoru ve ekran okuyucu bu
+alanların ne olduğunu doğrudan bilir.
+2.1 Neden Semantik HTML Kullanmalıyız?
+• Erişilebilirlik: Ekran okuyucular (screen readers) semantik etiketleri kullanarak
+görme engelli kullanıcılara sayfa yapısını anlatır. “Navigasyona geç”, “Ana içeriğe
+atla” gibi kısayollar ancak semantik yapıda çalışır.
+• SEO (Arama Motoru Optimizasyonu): Google gibi arama motorları semantik
+yapıyı analiz ederek sayfanın konusunu ve yapısını daha iyi anlar. Bu, arama sonuç-
+larında daha üst sıralara çıkmayı sağlar.
+• Bakım kolaylığı: Kodu okuyan bir geliştirici, <nav> gördüğünde bunun navigasyon
+olduğunu anında bilir. <div class="nav-wrapper-inner"> gördüğünde ise tahmin
+yürütmesi gerekir.
+• Tarayıcı özellikleri: Bazı tarayıcılar ve eklentiler semantik etiketlere göre özel dav-
+ranışlar sunar. Örneğin “okuyucu modu” (reader mode) <article> etiketini kulla-
+narak ana içeriği ayırt eder.
+Gerçek Hayatta Karşılığı
+Bir gazete düşün. Gazetenin başlığı, köşe yazıları, haberler, reklamlar ve künye bilgisi
+belirli yerlerde ve belirli formatlarladır. Kimse gazetenin her yerine aynı boyutta, aynı
+formatta metin yazıp “class isminden anla” demez. Web sayfaları da aynı mantıkla
+yapılandırılmalıdır.
+4
+--- Page 5 ---
+Web Tasarımı ve Programlama LAB-2
+Sırada Ne Var?
+Semantik HTML’in “ne” ve “neden” kısmını anladık. Şimdi en sık kullanılan semantik
+etiketlerin her birini tek tek inceleyeceğiz.
+3 Semantik HTML5 Etiketleri
+Aşağıda en temel semantik etiketleri, ne zaman kullanılacaklarını ve birbirleriyle ilişkilerini
+detaylı olarak açıklıyoruz.
+Teorik Arka Plan
+<header>
+Sayfanın veya bir bölümün başlık alanıdır. Genellikle logo, site adı, navigasyon
+menüsü ve arama çubuğu gibi elemanları barındırır. Bir sayfada birden fazla
+<header> olabilir (örneğin <article> içinde de kullanılabilir), ancak sayfanın
+ana başlığı genelde en dıştaki <header>’dır.
+<nav>
+Navigasyon bağlantılarını gruplar. Sayfanın ana menüsü, alt menüleri veya sayfa
+içi bağlantıları burada yer alır. Her bağlantı grubu <nav> olmak zorunda değildir;
+yalnızca ana navigasyon blokları için kullanılmalıdır. Footer’daki birkaç bağlantı
+için <nav> kullanmak gereksizdir.
+<main>
+Sayfanın birincil içeriğini saran etikettir. Bir sayfada yalnızca bir tane
+<main> olmalıdır. Header, footer ve sidebar gibi tekrarlayan elemanlar <main>
+dışında kalır. Ekran okuyucular “ana içeriğe atla” kısayolunu bu etikete göre
+belirler.
+<section>
+Tematik olarak gruplandırılmış içerik bloğudur. Genelde bir başlık ( <h2>, <h3>
+vb.) ile başlar. Örneğin “Hakkımda”, “Projelerim”, “İletişim” gibi bölümler birer
+<section> olabilir.
+<article>
+Bağımsız, kendi başına anlam taşıyan içeriktir. Bir blog yazısı, haber makalesi,
+kullanıcı yorumu veya ürün kartı <article> ile sarılabilir. Test: “Bu içeriği say-
+fadan koparıp başka bir yere koyduğumda yine anlamlı olur mu?” Cevap evetse,
+<article> uygundur.
+<aside>
+Ana içerikle dolaylı ilişkili yan içeriktir. Sidebar, ilgili yazılar kutusu veya reklam
+alanı gibi elemanlar burada yer alır. <main> içinde olabileceği gibi dışında da
+olabilir.
+<footer>
+Sayfanın veya bir bölümün alt bilgi alanıdır. Telif hakkı notu, iletişim bilgileri,
+sosyal medya bağlantıları, site haritası bağlantıları gibi içerikler barındırır.
+<figure> ve <figcaption>
+Görsel, diyagram, kod parçası gibi bağımsız içerikleri ve bunların açıklamalarını
+gruplamak için kullanılır.
+5
+--- Page 6 ---
+Web Tasarımı ve Programlama LAB-2
+Uygulama Adımı
+Uygulama-1: Semantik İskelet Oluştur
+Projenin src/ klasöründe çalışarak aşağıdaki semantik yapıyı oluştur. Henüz içerik
+doldurmana gerek yok; iskeleti doğru kurmaya odaklan:
+1 <header >
+2 <nav >
+3 <ul >
+4 <li >< a href = "# hakkimda ">Hakkimda </ a></ li >
+5 <li >< a href = "# projeler ">Projeler </ a></ li >
+6 <li >< a href = "# iletisim ">Iletisim </ a></ li >
+7 </ ul >
+8 </ nav >
+9 </ header >
+10
+11 <main >
+12 <section id= " hakkimda ">
+13 <h2 > Hakkimda </ h2 >
+14 <!-- icerik buraya -->
+15 </ section >
+16
+17 <section id= " projeler ">
+18 <h2 > Projelerim </ h2 >
+19 <!-- icerik buraya -->
+20 </ section >
+21
+22 <section id= " iletisim ">
+23 <h2 > Iletisim </ h2 >
+24 <!-- form buraya -->
+25 </ section >
+26 </ main >
+27
+28 <footer >
+29 <p >& copy ; 2025 Ad Soyad . Tum haklari saklidir .</ p>
+30 </ footer >
+Dikkat – Sık Yapılan Hatalar
+• <div> semantik bir etiket değildir. Stil veya layout amacıyla kullanılır; yapısal
+anlam taşımaz. Mümkünse önce semantik etiketleri tercih et.
+• Her <section> bir başlık ( <h2>–<h6>) ile başlamalıdır. Başlıksız section, erişi-
+lebilirlik açısından sorunludur.
+• <main> sayfada sadece bir kez kullanılmalıdır. İki tane <main> koymak HTML
+standardına aykırıdır.
+• <header> ve <footer> sadece sayfa genelinde değil, <article> veya <section>
+içinde de kullanılabilir — ama bunu bilinçli yap.
+6
+--- Page 7 ---
+Web Tasarımı ve Programlama LAB-2
+Sırada Ne Var?
+Semantik iskeleti öğrendin. Peki bu iskeleti sadece tarayıcılar değil, engelli kullanı-
+cılar da doğru algılayabiliyor mu? Bir sonraki bölümde erişilebilirlik (a11y) kavra-
+mına dalacağız.
+4 Erişilebilirlik (a11y) Nedir?
+“a11y” kısaltması “accessibility” kelimesinin kısaltmasıdır (a + 11 harf + y). Erişilebilirlik,
+web içeriklerinin engelli bireyler dahil herkes tarafından algılanabilir, kullanılabilir ve
+anlaşılabilir olmasını sağlama sürecidir.
+Teorik Arka Plan
+Erişilebilirlik neden önemlidir?
+• Etik boyut: Dünya nüfusunun yaklaşık %15’i bir tür engele sahiptir. Web,
+herkes için olmalıdır.
+• Yasal boyut: Birçok ülkede kamu web sitelerinin erişilebilir olması yasal zorun-
+luluktur (ABD’de ADA, AB’de EAA, Türkiye’de 5378 sayılı Kanun).
+• Teknik boyut: Erişilebilir kod genellikle daha temiz, daha semantik ve daha
+bakımı kolay koddur.
+• İş boyutu: Erişilebilir siteler daha geniş bir kitleye ulaşır ve SEO açısından
+avantaj sağlar.
+Kimler yararlanır?
+• Görme engelli kullanıcılar (ekran okuyucu kullanır)
+• İşitme engelli kullanıcılar (video altyazılarına ihtiyaç duyar)
+• Motor engelli kullanıcılar (fareyi kullanamaz, klavye ile gezinir)
+• Bilişsel engelli kullanıcılar (basit ve tutarlı arayüz gerektirir)
+• Geçici engeller (kırık kol, gürültülü ortam, parlak güneş altında ekran)
+• Yaşlı kullanıcılar (azalmış görme, işitme, motor beceriler)
+Benzetme ile Anlama
+Bir binanın girişinde rampa olması sadece tekerlekli sandalye kullananlar için değildir:
+Bebek arabası iten ebeveynler, valizli yolcular, geçici sakatlığı olanlar da kullanır.
+Web erişilebilirliği de aynıdır — herkese fayda sağlar.
+Sırada Ne Var?
+Erişilebilirliğin ne olduğunu ve neden önemli olduğunu anladık. Şimdi en temel a11y
+tekniklerini pratikte uygulayacağız: heading hiyerarşisi, alt metin ve tab gezinme.
+5 Heading Hiyerarşisi ve Alt Metin
+Erişilebilirliğin en kolay ama en sık ihmal edilen iki parçası heading hiyerarşisi ve
+alt metinlerdir . Bunları doğru kullanmak, sayfanın erişilebilirlik puanını büyük ölçüde
+artırır.
+7
+--- Page 8 ---
+Web Tasarımı ve Programlama LAB-2
+5.1 Heading Hiyerarşisi
+Teorik Arka Plan
+HTML’de altı seviye başlık vardır: <h1>’den <h6>’ya kadar. Bu başlıklar bir hiyerarşi
+(sıradüzen) oluşturmalıdır:
+• <h1>: Sayfanın ana başlığı. Her sayfada yalnızca bir tane olmalıdır.
+• <h2>: Ana bölüm başlıkları (“Hakkımda”, “Projelerim” gibi).
+• <h3>: Alt bölüm başlıkları ( <h2>’nin altında).
+• <h4>–<h6>: Daha derin alt bölümler.
+Kritik kural: Seviye atlanmamalıdır. <h1>’den sonra <h3>’e geçmek yanlıştır; önce
+<h2> kullanılmalıdır.
+Derinlemesine Anlama
+Ekran okuyucular, kullanıcıya sayfa yapısını heading’ler üzerinden anlatır. Kullanıcı
+“heading listesi”ni açarak sayfada hızlıca gezinir. Eğer heading hiyerarşisi bozuksa
+(mesela <h1> yok ama <h3> var), kullanıcı sayfanın yapısını anlayamaz — bu, görme
+engelli biri için bir kitabın bölüm başlıkları olmadan sunulması gibidir.
+Doğru kullanım:
+1 <h1 > Ahmet Yilmaz - Kisisel Portfolyo </ h1 >
+2
+3 <h2 > Hakkimda </ h2 >
+4 <p >... </ p>
+5
+6 <h2 > Projelerim </ h2 >
+7 <h3 >E- Ticaret Sitesi </ h3 >
+8 <p >... </ p>
+9 <h3 > Blog Uygulamasi </ h3 >
+10 <p >... </ p>
+11
+12 <h2 > Iletisim </ h2 >
+Yanlış kullanım:
+1 <!-- YANLIS : h1 yok , h3 'ten basliyor -->
+2 <h3 > Hakkimda </ h3 >
+3 <!-- YANLIS : h2 'den h5 'e atlandi -->
+4 <h5 > Projelerim </ h5 >
+5 <!-- YANLIS : Baslik yerine kalin metin -->
+6 <p><b> Iletisim </b ></ p>
+8
+--- Page 9 ---
+Web Tasarımı ve Programlama LAB-2
+5.2 Alt Metin (alt Attribute)
+Teorik Arka Plan
+Her <img> etiketinde alt özniteliği zorunludur. Bu öznitelik, görselin ne olduğunu
+metin olarak tanımlar:
+• Ekran okuyucu, görseli göremez; alt metni sesli okuyarak kullanıcıya bilgi verir.
+• Görsel yüklenemezse (ağ sorunu, kırık bağlantı) alt metin görüntülenir.
+• Arama motorları görselleri indekslerken alt metni kullanır.
+İyi alt metin kuralları:
+• Görseli kısaca ve doğru tanımla: alt="Sahilde gün batımı fotoğrafı"
+• “Resim”, “Görsel”, “Fotoğraf” gibi gereksiz ön ekler kullanma (ekran okuyucu
+zaten “image” der).
+• Dekoratif görseller (arka plan deseni, ayırıcı çizgi) için boş alt kullan: alt="".
+Bu, ekran okuyucunun görseli tamamen atlamasını sağlar.
+Uygulama Adımı
+Uygulama-2: Heading ve Alt Metin Kontrolü
+1. Uygulama-1’de oluşturduğun iskeletin başlık hiyerarşisini kontrol et: <h1> ile
+başlıyor mu? <h2>’ler doğru sırada mı?
+2. “Hakkımda” bölümüne bir profil fotoğrafı ekle:
+1 <figure >
+2 <img src= " profil .jpg "
+3 alt= "Ahmet Yilmaz 'in vesikalik fotografi " />
+4 <figcaption > Ahmet Yilmaz </ figcaption >
+5 </ figure >
+3. “Projelerim” bölümüne proje ekran görüntüleri ekle; her birine anlamlı alt me-
+tin yaz.
+Dikkat – Sık Yapılan Hatalar
+• alt özniteliğini hiç yazmamak ile alt="" yazmak farklıdır. Yazmamak hata
+kabul edilir; alt="" ise bilinçli bir tercihdir (dekoratif görsel).
+• Alt metni 125 karakterin altında tut. Uzun açıklamalar için <figcaption> veya
+aria-describedby kullan.
+• Başlıkları asla görsel boyut için kullanma. “Büyük görünsün” diye <h1> kul-
+lanmak hiyerarşiyi bozar. Boyut CSS ile ayarlanır.
+Sırada Ne Var?
+Heading hiyerarşisi ve alt metinlerle sayfanın yapısal erişilebilirliğini güçlendirdik.
+Şimdi bir adım ileri gidip ARIA özniteliklerini ve klavye ile gezinme (tab navi-
+gation) konusunu ele alacağız.
+9
+--- Page 10 ---
+Web Tasarımı ve Programlama LAB-2
+6 ARIA Öznitelikleri ve Klavye Gezinme
+Semantik HTML ve doğru heading/alt metin kullanımı, erişilebilirliğin büyük kısmını
+çözer. Ancak bazen HTML etiketleri tek başına yeterli olmaz — özellikle özel (custom)
+bileşenler veya dinamik içerikler için. İşte bu noktada ARIA devreye girer.
+6.1 ARIA Nedir?
+Teorik Arka Plan
+ARIA (Accessible Rich Internet Applications), HTML etiketlerine ekstra erişile-
+bilirlik bilgisi ekleyen öznitelik setidir. W3C tarafından standartlaştırılmıştır.
+ARIA’nın altın kuralı: Eğer bir işi native HTML ile yapabiliyorsan, ARIA kul-
+lanma. ARIA yanlış kullanıldığında erişilebilirliği iyileştirmek yerine kötüleştirir.
+En sık kullanılan ARIA öznitelikleri:
+• aria-label: Elemanın görsel bir etiketi olmadığında metin etiket sağlar.
+1 <button aria - label =" Menuyu ac ">
+2 <span class = "hamburger -icon " ></ span >
+3 </ button >
+• aria-labelledby: Başka bir elemanın ID’sini referans alarak etiket sağlar.
+1 <h2 id= "projeler - baslik ">Projelerim </ h2 >
+2 <section aria - labelledby = "projeler - baslik " >... </ section >
+• aria-describedby: Elemana ek açıklama bağlar.
+1 <input type = "email " aria - describedby = "email -help " />
+2 <small id= "email -help ">Ornek : ad@mail .com </ small >
+• aria-hidden="true": Elemanı ekran okuyucudan gizler (dekoratif ikonlar için).
+• aria-required="true": Bir form alanının zorunlu olduğunu bildirir (HTML5
+required ile birlikte kullanılabilir).
+• role: Elemanın rolünü belirtir ( role="navigation", role="alert" vb.). Se-
+mantik HTML kullanıyorsan genelde gerekli değildir.
+6.2 Tab ile Gezinme (Keyboard Navigation)
+Teorik Arka Plan
+Motor engelli kullanıcılar fareyi kullanamaz; sayfada Tab tuşu ile ilerler, Shift+Tab
+ile geri gelir ve Enter/Space ile etkileşime girer. Bu nedenle:
+• Tüm etkileşimli elemanlar (bağlantılar, butonlar, form alanları) Tab ile erişile-
+bilir olmalıdır.
+• Tab sırası mantıklı olmalıdır (sol üstten sağ alta, yukarıdan aşağıya).
+• Focus göstergesi (genelde mavi veya siyah kenarlık) asla kaldırılmamalıdır.
+CSS ile outline: none yazmak, klavye kullanıcılarını kör eder.
+• Eğer bir <div> veya <span>’ı tıklanabilir yapıyorsan, bunun yerine <button>
+veya <a> kullan. <div> Tab ile erişilemez.
+10
+--- Page 11 ---
+Web Tasarımı ve Programlama LAB-2
+Uygulama Adımı
+Uygulama-3: Tab Gezinme Testi ve ARIA Ekleme
+1. Sayfanı tarayıcıda aç ve fareye hiç dokunmadan sadece Tab tuşu ile gezinmeyi
+dene. Her etkileşimli elemana ulaşabiliyor musun?
+2. Focus göstergesi görünüyor mu? Görünmüyorsa CSS’te outline: none kaldı-
+rılmış olabilir — düzelt.
+3. Navigasyon menüsüne aria-label ekle:
+1 <nav aria - label ="Ana navigasyon ">
+2 <ul >
+3 <li >< a href = "# hakkimda ">Hakkimda </ a></ li >
+4 <li >< a href = "# projeler ">Projeler </ a></ li >
+5 <li >< a href = "# iletisim ">Iletisim </ a></ li >
+6 </ ul >
+7 </ nav >
+4. “Ana içeriğe atla” bağlantısı ekle (skip navigation):
+1 <a href = "#main - content " class = "skip -link ">
+2 Ana icerige atla
+3 </ a>
+4 <!-- ... header ve nav ... -->
+5 <main id= "main - content ">
+6 ...
+7 </ main >
+Derinlemesine Anlama
+Skip Navigation (İçeriğe Atla) Nedir?
+Ekran okuyucu kullanıcıları ve klavye kullanıcıları, her sayfa yüklendiğinde navigas-
+yon menüsünün tüm bağlantılarını Tab ile geçmek zorunda kalır. 10 menü öğesi olan
+bir sitede bu 10 kez Tab basmak demektir — her sayfada. “Ana içeriğe atla” bağ-
+lantısı, kullanıcının tek tuşla navigasyonu atlayıp doğrudan içeriğe geçmesini sağlar.
+Genelde görsel olarak gizlenir ama Tab ile focus aldığında görünür hale gelir.
+Sırada Ne Var?
+Erişilebilirlik araçlarını öğrendik: semantik yapı, heading hiyerarşisi, alt metin, ARIA,
+tab gezinme. Şimdi web’in en temel etkileşim araçlarından birine geçiyoruz: formlar.
+Kullanıcıdan veri toplamak, doğrulamak ve geri bildirim vermek formlarla olur.
+7 Form Elemanları ve Label İlişkisi
+Formlar, kullanıcıdan bilgi toplayan yapılardır: İletişim formu, giriş formu, arama kutusu,
+anket… hepsi form elemanlarından oluşur. Formları doğru ve erişilebilir kurmak, hem
+kullanıcı deneyimi hem de erişilebilirlik açısından kritiktir.
+11
+--- Page 12 ---
+Web Tasarımı ve Programlama LAB-2
+Teorik Arka Plan
+Temel form elemanları:
+<form>
+Tüm form elemanlarını saran kapsayıcı etiket. action (verinin gönderileceği ad-
+res) ve method (GET veya POST) özniteliklerini alır.
+<input>
+En çok yönlü form elemanı. type özniteliği ile davranışı değişir:
+• type="text": Tek satır metin
+• type="email": E-posta (otomatik format doğrulama)
+• type="tel": Telefon numarası
+• type="url": Web adresi
+• type="password": Şifre (metin gizlenir)
+• type="number": Sayı girişi
+• type="submit": Gönder butonu
+<textarea>
+Çok satırlı metin alanı. Kullanıcının uzun mesaj yazması gereken yerlerde kul-
+lanılır.
+<select> ve <option>
+Açılır liste (dropdown). Kullanıcı önceden belirlenmiş seçeneklerden birini seçer.
+<button>
+Tıklanabilir buton. type="submit" (formu gönder), type="button" (genel bu-
+ton) veya type="reset" (formu sıfırla) değerlerini alır.
+<fieldset> ve <legend>
+İlişkili form elemanlarını görsel ve semantik olarak gruplar. <legend> grubun
+başlığıdır.
+12
+--- Page 13 ---
+Web Tasarımı ve Programlama LAB-2
+7.1 Label İlişkisi: Neden Kritik?
+Teorik Arka Plan
+Her form alanı bir <label> ile ilişkilendirilmelidir. Bu ilişki iki şekilde kurulur:
+Yöntem 1 — for/id ilişkisi (önerilen):
+1 <label for= "email -input ">E- posta adresiniz :</ label >
+2 <input type = " email " id= "email -input " name = "email " />
+Yöntem 2 — İç içe (wrapping):
+1 <label >
+2 E- posta adresiniz :
+3 <input type = " email " name = "email " />
+4 </ label >
+Label ilişkisi neden zorunludur?
+• Erişilebilirlik: Ekran okuyucu, input’a focus geldiğinde label metnini sesli okur.
+Label yoksa kullanıcı neyi doldurması gerektiğini bilemez.
+• Kullanılabilirlik: Label’a tıklamak, ilişkili input’a focus verir. Bu, özellikle
+mobilde küçük checkbox/radio butonları için büyük kolaylıktır — tıklama alanı
+genişler.
+• Erişilebilirlik puanı: Lighthouse, label’sız input’ları hata olarak raporlar.
+Dikkat – Sık Yapılan Hatalar
+• placeholder bir label değildir. Placeholder, kullanıcı yazmaya başlayınca kay-
+bolur; ekran okuyucularda güvenilir şekilde okunmaz. Her zaman <label> kul-
+lan, placeholder’ı sadece ipucu olarak ekle.
+• <input> elemanının name özniteliği form verisi gönderilirken kullanılır; id ise
+label ilişkisi ve JavaScript seçimi içindir. İkisi de gereklidir.
+• type="submit" yerine <button type="submit">Gönder</button> tercih et
+— içerik daha esnek olur (ikon ekleyebilirsin).
+Sırada Ne Var?
+Form elemanlarını ve label ilişkisini öğrendik. Peki kullanıcı formu yanlış doldurduysa
+ne olacak? Bir sonraki bölümde form doğrulama (validation) ve hata mesajı
+yönetimi konusuna geçiyoruz.
+8 Form Doğrulama ve Hata Mesajları
+Kullanıcının forma girdiği verinin doğru formatta ve eksiksiz olduğunu kontrol etmeye
+doğrulama (validation) denir. Doğrulama iki katmanda yapılır:
+13
+--- Page 14 ---
+Web Tasarımı ve Programlama LAB-2
+Teorik Arka Plan
+• İstemci tarafı (client-side): Veri sunucuya gönderilmeden önce tarayıcıda
+kontrol edilir. Hızlı geri bildirim sağlar. HTML5 öznitelikleri ve JavaScript ile
+yapılır.
+• Sunucu tarafı (server-side): Veri sunucuya ulaştığında tekrar kontrol edilir.
+Güvenlik açısından zorunludur çünkü istemci tarafı doğrulama atlanabilir.
+Bu LAB’da istemci tarafı doğrulamaya odaklanacağız.
+HTML5 doğrulama öznitelikleri:
+• required: Alan boş bırakılamaz.
+• type="email": E-posta formatı kontrol edilir.
+• minlength / maxlength: Minimum/maksimum karakter sayısı.
+• min / max: Sayısal değer aralığı.
+• pattern: Düzenli ifade (regex) ile özel format kontrolü.
+14
+--- Page 15 ---
+Web Tasarımı ve Programlama LAB-2
+Uygulama Adımı
+Uygulama-4: Doğrulamalı İletişim Formu
+Aşağıdaki formu “İletişim” bölümüne yerleştir. Her alana uygun doğrulama öznite-
+liklerini ve hata mesajı alanlarını ekle:
+1 <form action = "#" method = "POST " novalidate >
+2 <fieldset >
+3 <legend > Iletisim Formu </ legend >
+4
+5 <div class = "form - group ">
+6 <label for= "name ">Ad Soyad :</ label >
+7 <input type = "text " id= "name " name = "name "
+8 required minlength = "2"
+9 aria - describedby = "name -error " />
+10 <small id= "name -error " class = "error -msg "
+11 role = " alert " ></ small >
+12 </ div >
+13
+14 <div class = "form - group ">
+15 <label for= "email ">E- posta :</ label >
+16 <input type = " email " id= "email " name = "email "
+17 required
+18 aria - describedby = "email -error " />
+19 <small id= "email - error " class = "error -msg "
+20 role = " alert " ></ small >
+21 </ div >
+22
+23 <div class = "form - group ">
+24 <label for= " subject ">Konu :</ label >
+25 <select id= " subject " name = " subject " required
+26 aria - describedby = "subject -error ">
+27 <option value = "" >-- Seciniz --</ option >
+28 <option value = "is ">Is Teklifi </ option >
+29 <option value = "soru ">Soru </ option >
+30 <option value = " oneri ">Oneri </ option >
+31 </ select >
+32 <small id= "subject - error " class = "error -msg "
+33 role = " alert " ></ small >
+34 </ div >
+35
+36 <div class = "form - group ">
+37 <label for= " message ">Mesajiniz :</ label >
+38 <textarea id= " message " name = " message "
+39 rows = "5" required minlength = "10 "
+40 aria - describedby = "message -error ">
+41 </ textarea >
+42 <small id= "message - error " class = "error -msg "
+43 role = " alert " ></ small >
+44 </ div >
+45
+46 <button type = " submit ">Gonder </ button >
+47 </ fieldset >
+48 </ form > 15
+--- Page 16 ---
+Web Tasarımı ve Programlama LAB-2
+Derinlemesine Anlama
+novalidate ve role="alert" Neden Var?
+novalidate özniteliği tarayıcının varsayılan doğrulama balonlarını devre dışı bıra-
+kır. Böylece kendi özel hata mesajlarımızı gösterebiliriz (JavaScript ile — ilerleyen
+LAB’larda yapılacak). Şimdilik hata mesajı alanlarını hazır tutuyoruz .
+role="alert", içerik değiştiğinde ekran okuyucunun bunu anında sesli olarak okuma-
+sını sağlar. Kullanıcı formu göndermeye çalıştığında hata mesajı eklendiğinde, ekran
+okuyucu “Ad Soyad alanı zorunludur” gibi bir metni otomatik olarak okur.
+Dikkat – Sık Yapılan Hatalar
+• novalidate kullandıysan, JavaScript ile kendi doğrulama mantığını yazmayı
+unutma. Aksi takdirde hiçbir doğrulama çalışmaz. Bu LAB’da HTML yapısını
+hazırlıyoruz; JavaScript doğrulaması sonraki LAB’da eklenecek.
+• Hata mesajlarını placeholder içine yazma. Placeholder kullanıcı yazmaya baş-
+layınca kaybolur; hata mesajı her zaman görünür olmalıdır.
+• Form alanlarının name özniteliklerini anlamlı tut: name="user_email" iyidir,
+name="field3" kötüdür.
+Sırada Ne Var?
+Form yapısını, doğrulama özniteliklerini ve hata mesajı alanlarını öğrendik. Şimdi tüm
+bu bilgileri bir araya getirip kişisel portföy sayfasını tam olarak inşa edeceğiz.
+9 Uygulama: Kişisel Portföy Sayfası
+Bu bölümde, öğrendiğin tüm kavramları birleştirerek tek sayfalık bir kişisel portföy web
+sayfası oluşturacaksın. Sayfa semantik HTML ile yapılandırılacak, erişilebilirlik ilkelerine
+uygun olacak ve bir iletişim formu içerecek.
+16
+--- Page 17 ---
+Web Tasarımı ve Programlama LAB-2
+Uygulama Adımı
+Uygulama-5: Portföy Sayfasını Tamamla
+Aşağıdaki adımları sırayla uygula:
+1. Header ve Navigasyon:
+• Adını veya logonu içeren bir <header> oluştur.
+• Sayfa içi bağlantılar içeren bir <nav> ekle ( aria-label ile etiketle).
+• “Ana içeriğe atla” bağlantısını (skip link) ekle.
+2. Hakkımda Bölümü (<section id="hakkimda"> ):
+• <h2> ile bölüm başlığı.
+• Profil fotoğrafı ( <figure> + <img alt="..."> + <figcaption>).
+• Kısa bir tanıtım paragrafı.
+• Kullandığın teknolojiler listesi ( <ul>).
+3. Projelerim Bölümü (<section id="projeler"> ):
+• En az 2 proje kartı. Her biri bir <article> içinde:
+• <h3> ile proje adı, kısa açıklama, kullanılan teknolojiler.
+• Varsa ekran görüntüsü (alt metinli).
+4. İletişim Bölümü (<section id="iletisim"> ):
+• Uygulama-4’te oluşturduğun doğrulamalı iletişim formunu buraya yerleş-
+tir.
+5. Footer:
+• Telif hakkı bilgisi.
+• Sosyal medya bağlantıları (varsa).
+17
+--- Page 18 ---
+Web Tasarımı ve Programlama LAB-2
+Uygulama Adımı
+Uygulama-6: Temel CSS ile Stil Ver
+Portföy sayfasını sadece HTML ile bırakmak yeterli değil; okunabilirlik ve kullanıla-
+bilirlik için minimal CSS ekle:
+1 /* Genel sifirlama */
+2 * { margin : 0; padding : 0; box - sizing : border -box ; }
+3 body { font - family : system -ui , sans - serif ; line - height : 1.6; }
+4
+5 /* Skip link : normalde gizli , Tab ile gorunur */
+6 .skip - link {
+7 position : absolute ;
+8 top : -100 px;
+9 left : 0;
+10 background : #1 E3A8A ;
+11 color : white ;
+12 padding : 8px 16 px;
+13 z- index : 100;
+14 }
+15 .skip - link : focus { top : 0; }
+16
+17 /* Focus gostergesi -- ASLA kaldirma */
+18 : focus { outline : 2px solid #2563 EB; outline - offset : 2px; }
+19
+20 /* Form stilleri */
+21 .form - group { margin - bottom : 1rem; }
+22 label { display : block ; margin - bottom : 0.25 rem; }
+23 input , textarea , select {
+24 width : 100%;
+25 padding : 0.5 rem;
+26 border : 1px solid #ccc;
+27 border - radius : 4px;
+28 }
+29 .error -msg { color : red; font - size : 0.85 rem; }
+Sırada Ne Var?
+Portföy sayfası hazır! Ama erişilebilirlik iddiamızı kanıtlamamız gerekiyor. Bir sonraki
+bölümde Chrome DevTools’un Lighthouse aracını kullanarak erişilebilirlik puanını
+ölçeceğiz.
+10 Lighthouse ile Erişilebilirlik Testi
+Erişilebilirlik kurallarını uyguladığını ölçülebilir şekilde doğrulamak için Google’ın Light-
+house aracını kullanacağız. Lighthouse, Chrome tarayıcısına entegre bir denetim aracıdır.
+18
+--- Page 19 ---
+Web Tasarımı ve Programlama LAB-2
+Teorik Arka Plan
+Lighthouse aşağıdaki kategorilerde sayfa analizi yapar:
+• Performance: Sayfa yüklenme hızı.
+• Accessibility: Erişilebilirlik uyumu.
+• Best Practices: Genel iyi pratikler.
+• SEO: Arama motoru optimizasyonu.
+Bu LAB’da odağımız Accessibility (Erişilebilirlik) kategorisidir. Hedefimiz 90+
+puan almak.
+Uygulama Adımı
+Uygulama-7: Lighthouse Raporu Oluştur
+1. Projeyi npm run dev ile çalıştır ve sayfayı Google Chrome ’da aç.
+2. Sağ tıkla → Inspect (veya F12) ile DevTools’u aç.
+3. Üst menüde Lighthouse sekmesine tıkla (görünmüyorsa >> simgesine tıklaya-
+rak bul).
+4. Ayarlar:
+• Mode: Navigation
+• Device: Desktop (veya Mobile)
+• Categories: Sadece Accessibility işaretle (diğerlerini kaldır, böylece
+daha hızlı çalışır).
+5. Analyze page load butonuna tıkla.
+6. Rapor oluşturulunca erişilebilirlik puanını not et.
+7. Eğer puan 90’ın altındaysa, rapordaki hata ve uyarıları oku; her birini düzelt
+ve tekrar çalıştır.
+Derinlemesine Anlama
+Lighthouse Hangi Kontrolleri Yapar?
+Erişilebilirlik kategorisinde Lighthouse şunları kontrol eder (tam olmayan liste):
+• Görsellerde alt metin var mı?
+• Form alanlarında label var mı?
+• Heading hiyerarşisi mantıklı mı (seviye atlama yok mu)?
+• Metin/arka plan renk kontrastı yeterli mi (en az 4.5:1 oranı)?
+• Sayfa dili belirtilmiş mi ( <html lang="tr"> )?
+• Bağlantı metinleri anlamlı mı (“tıklayın” yerine “portföyü görüntüle” gibi)?
+• ARIA öznitelikleri doğru kullanılmış mı?
+• Tab sırası mantıklı mı?
+19
+--- Page 20 ---
+Web Tasarımı ve Programlama LAB-2
+Dikkat – Sık Yapılan Hatalar
+• Lighthouse 100 puan vermesi, sitenin %100 erişilebilir olduğu anlamına gelmez.
+Lighthouse otomatik olarak kontrol edilebilecek kuralları test eder; manuel test
+(gerçek ekran okuyucu ile deneme) de gereklidir.
+• Lighthouse’u Incognito (Gizli) modda çalıştırmak daha güvenilir sonuçlar
+verir çünkü tarayıcı eklentileri sonuçları etkileyebilir.
+• Renk kontrastı hatası alıyorsan, arka plan ile metin rengi arasındaki kontrastı
+artır. https://webaim.org/resources/contrastchecker/ adresinden kont-
+rol edebilirsin.
+Sırada Ne Var?
+Lighthouse raporu aldık ve erişilebilirlik puanımızı gördük. Şimdi tüm çalışmayı Git
+ile kayıt altına alıp GitHub’a yükleyelim ve teslim kontrol listesine geçelim.
+11 Git İş Akışı ve Teslim
+LAB-1’de öğrendiğin Git iş akışını bu LAB’da da uygulayacaksın. Kısa bir hatırlatma:
+Uygulama Adımı
+Uygulama-8: Git ile Kaydet ve GitHub’a Yükle
+1. Proje klasöründe (veya LAB-1’deki mevcut repoda) yeni bir branch aç:
+1 git checkout -b feature / semantic - portfolio
+2. Değişiklikleri commit et (birden fazla küçük commit tercih edilir):
+1 git add .
+2 git commit -m "feat : add semantic HTML portfolio structure "
+3. Stil ve form ekledikçe ayrı commitler at:
+1 git add .
+2 git commit -m "feat : add accessible contact form "
+3
+4 git add .
+5 git commit -m " style : add base CSS and skip link "
+6
+7 git add .
+8 git commit -m "fix : improve a11y based on Lighthouse report "
+4. GitHub’a push et:
+1 git push -u origin feature / semantic - portfolio
+5. Lighthouse raporunun ekran görüntüsünü alıp repoya ekle veya README’ye
+yapıştır.
+20
+--- Page 21 ---
+Web Tasarımı ve Programlama LAB-2
+12 Teslim Kontrol Listesi ve Değerlendirme Rubriği
+Kontrol Listesi
+Teslim öncesi kontrol listesi:
+□ Sayfa semantik etiketlerle yapılandırılmış mı? ( header, nav, main, section,
+article, footer)
+□ Heading hiyerarşisi doğru mu? ( h1 → h2 → h3, seviye atlanmamış)
+□ Tüm görsellerde anlamlı alt metni var mı?
+□ İletişim formu mevcut ve tüm input’larda <label> ilişkisi kurulmuş mu?
+□ Form alanlarında required, minlength, type gibi doğrulama öznitelikleri var
+mı?
+□ Hata mesajı alanları ( <small> + role="alert") hazırlanmış mı?
+□ Tab ile gezinme sorunsuz çalışıyor mu? Focus göstergesi görünüyor mu?
+□ Skip navigation bağlantısı eklenmiş mi?
+□ <html lang="tr"> ayarlanmış mı?
+□ Lighthouse erişilebilirlik puanı 90+ mı? (Ekran görüntüsü eklenmeli)
+□ En az 3 commit atılmış ve branch kullanılmış mı?
+□ GitHub’a push edilmiş mi?
+12.1 Değerlendirme Rubriği
+Kriter Puan Açıklama
+Semantik HTML yapısı doğru 20 header/nav/main/section/footer
+Heading hiyerarşisi ve alt metinler 10 h1–h3 sıralı, alt an-
+lamlı
+Form yapısı ve label ilişkisi 15 label + for/id eşleş-
+mesi
+Form doğrulama öznitelikleri 10 required, minlength,
+type
+Hata mesajı alanları hazır 5 role=”alert”, aria-
+describedby
+ARIA kullanımı ve skip link 10 aria-label, skip navi-
+gation
+Tab gezinme ve focus göstergesi 10 Klavye ile tam erişim
+Lighthouse erişilebilirlik puanı 90+ 10 Ekran görüntüsü ile
+kanıt
+Git iş akışı (branch + commit) 10 En az 3 anlamlı com-
+mit
+Toplam 100
+21
+--- Page 22 ---
+Web Tasarımı ve Programlama LAB-2
+13 Kendini Test Et
+Kendini Test Et
+Aşağıdaki sorulara kendi cümlelerinle 2–3 satır cevap yazabiliyor musun? Yazamıyor-
+san ilgili bölümü tekrar oku.
+1. Semantik HTML ne demektir? <div> ile <section> arasındaki fark ne-
+dir?
+2. <main> etiketi neden sayfada yalnızca bir kez kullanılmalıdır?
+3. Erişilebilirlik (a11y) nedir ve kimler yararlanır?
+4. Heading hiyerarşisinde seviye atlamak neden sorunludur?
+5. alt="" ile alt özniteliğini hiç yazmamak arasındaki fark nedir?
+6. ARIA ne zaman kullanılmalıdır? “Altın kuralı” nedir?
+7. <label> ile form input ilişkisi neden zorunludur? placeholder neden
+yeterli değildir?
+8. required, minlength ve pattern öznitelikleri ne işe yarar?
+9. Tab ile gezinme neden önemlidir? Focus göstergesi neden kaldırılma-
+malıdır?
+10. Lighthouse erişilebilirlik puanı 100 olması, sitenin tamamen erişilebilir
+olduğu anlamına gelir mi?
+14 Ek Kaynaklar ve İleri Okuma
+• HTML Semantik Referans: https://developer.mozilla.org/en-US/docs/Glossary/
+Semantics — MDN’de semantik HTML rehberi.
+• WCAG 2.1 Rehberi: https://www.w3.org/WAI/WCAG21/quickref/ — Web eri-
+şilebilirlik standartları.
+• a11y Proje: https://www.a11yproject.com — Pratik erişilebilirlik ipuçları ve
+kontrol listesi.
+• ARIA Başlangıç: https://developer.mozilla.org/en-US/docs/Web/Accessibility/
+ARIA — ARIA öznitelikleri referansı.
+• Renk Kontrast Kontrol: https://webaim.org/resources/contrastchecker/ —
+Metin/arka plan kontrast oranı hesaplayıcı.
+• Ekran Okuyucu Deneyimi: https://www.nvaccess.org — NVDA (ücretsiz ek-
+ran okuyucu) ile kendi sayfanı test et.
+• HTML Form Referans: https://developer.mozilla.org/en-US/docs/Learn/
+Forms — MDN form rehberi.
+Web Tasarımı ve Programlama – LAB-2 Föyü
+22
+
+=== lab3 (1).pdf ===
+--- Page 1 ---
+WEB TASARIMI VE
+PROGRAMLAMA
+LAB-3
+Modern CSS · Responsive Layout (Flex/Grid) · Tasarım Sistemi
+İçindekiler
+1 LAB-3 Öğrenme Hedefleri 3
+2 Modern CSS ve Responsive Tasarıma Giriş 3
+3 Mobile-First Yaklaşımı ve Breakpoints 4
+3.1 Mobile-First Nedir? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.2 Breakpoint’ler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+4 CSS Değişkenleri ve Design Tokens 6
+4.1 CSS Custom Properties Nedir? . . . . . . . . . . . . . . . . . . . . . . . . 6
+4.2 Design Tokens Kavramı . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+5 Fluid Typography 9
+6 Flexbox Temelleri 10
+7 CSS Grid Temelleri 13
+8 Uygulama: Flex ile Nav ve Toolbar 14
+9 Uygulama: Grid ile Kart Düzeni 17
+10 Uygulama: Portföy Sayfasını 3 Breakpoint’e Göre Responsive Yap 19
+11 CSS Kararları Notu 23
+12 Git İş Akışı ve Teslim 24
+13 Teslim Kontrol Listesi ve Değerlendirme Rubriği 25
+13.1 Değerlendirme Rubriği . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+14 Kendini Test Et 26
+1
+--- Page 2 ---
+Web Tasarımı ve Programlama LAB-3
+15 Ek Kaynaklar ve İleri Okuma 26
+2
+--- Page 3 ---
+Web Tasarımı ve Programlama LAB-3
+1 LAB-3 Öğrenme Hedefleri
+Önceki laboratuvarlarda geliştirme ortamını kurmuş (LAB-1) ve semantik, erişilebilir bir
+HTML iskeleti oluşturmuştun (LAB-2). Artık yapı sağlam; şimdi sıra bu yapıyı her ekran
+boyutunda güzel ve kullanılabilir kılmaya geldi.
+Bu laboratuvarda CSS’in modern layout araçlarını (Flexbox ve Grid), responsive tasarım
+ilkelerini (mobile-first, breakpoints, fluid typography) ve tasarım sisteminin temellerini
+(CSS değişkenleri / design tokens) öğreneceksin. Ayrıca LAB-2’de oluşturduğun portföy
+sayfasını 3 farklı ekran boyutuna (mobil, tablet, masaüstü) uyumlu hale getireceksin.
+Bu laboratuvarın sonunda aşağıdaki becerilere sahip olacaksın:
+1. Mobile-first yaklaşımla CSS yazmak: Önce en küçük ekran için tasarlayıp, büyük
+ekranlara doğru min-width media query’leri ile genişletmek.
+2. Breakpoint’leri doğru belirlemek: Mobil (< 640px), tablet (640–1024px) ve ma-
+saüstü ( > 1024px) kırılım noktalarını anlamak ve uygulamak.
+3. Fluid typography kullanmak: clamp() fonksiyonu ile yazı boyutlarının ekran
+genişliğine göre akıcı şekilde ölçeklenmesini sağlamak.
+4. CSS değişkenleri (custom properties) tanımlamak: Renk, spacing, border-
+radius gibi tasarım kararlarını merkezi bir yerde (design tokens) toplamak.
+5. Flexbox ile tek boyutlu düzen kurmak: Navigasyon çubuğu, toolbar ve hizalama
+işlemlerini Flex ile çözmek.
+6. CSS Grid ile iki boyutlu düzen kurmak: Kart düzeni (card layout), galeri ve
+sayfa genel layout’unu Grid ile oluşturmak.
+7. Portföy sayfasını responsive yapmak: LAB-2’deki sayfayı 3 breakpoint’e uyumlu
+hale getirmek ve her biri için ekran görüntüsü almak.
+Benzetme ile Anlama
+LAB-1’de inşaat aletlerini kurmuş, LAB-2’de binanın betonarme iskeletini dökmüş-
+tük. Şimdi iç mimariyi yapıyoruz: Odaların düzeni, mobilyaların yerleşimi, kapı ve
+pencerelerin boyutu… Üstelik bu bina “akıllı” olacak — oda sayısı ve genişliği, için-
+deki kişi sayısına göre otomatik ayarlanacak. Responsive tasarım tam olarak budur:
+İçerik, bulunduğu kaba göre kendini uyarlar.
+Sırada Ne Var?
+Hedeflerimiz belirlendi. İlk adım olarak “neden responsive tasarım?” sorusunu cevap-
+layalım ve mobile-first felsefesini anlayalım.
+2 Modern CSS ve Responsive Tasarıma Giriş
+2024 verilerine göre web trafiğinin %60’ından fazlası mobil cihazlardan geliyor. Kulla-
+nıcılar aynı siteye 4 inçlik telefondan, 10 inçlik tabletten ve 27 inçlik monitörden erişiyor.
+Tek bir sabit genişlikte tasarım yapmak artık kabul edilemez.
+3
+--- Page 4 ---
+Web Tasarımı ve Programlama LAB-3
+Teorik Arka Plan
+Responsive Web Tasarım (R WD) kavramı, web sayfasının her ekran boyu-
+tunda okunabilir, kullanılabilir ve estetik olmasını hedefler. Üç temel bileşeni vardır:
+1. Esnek ızgaralar (Fluid grids): Piksel yerine yüzde (%), fr, vw gibi göreceli
+birimler kullanmak.
+2. Esnek medya: Görsellerin max-width: 100% ile kapsayıcısına sığması.
+3. Media query’ler: Ekran genişliğine göre CSS kurallarını değiştirmek.
+Viewport meta etiketi responsive tasarımın ön koşuludur. HTML <head> bölü-
+münde mutlaka bulunmalıdır:
+1 <meta name = " viewport "
+2 content = " width =device -width , initial -scale =1.0 " />
+Bu etiket olmadan mobil tarayıcılar sayfayı masaüstü genişliğinde render edip küçül-
+tür — kullanıcı parmak ucuyla yakınlaştırmak zorunda kalır.
+Gerçek Hayatta Karşılığı
+Bir gazete düşün. Aynı gazete A3 kağıda 6 sütunla basılırken, cep boyutunda 1 sü-
+tunla basılır. İçerik aynıdır ama düzen (layout) farklıdır. Responsive tasarım web
+için tam olarak budur.
+Sırada Ne Var?
+Responsive tasarımın “ne” ve “neden”ini anladık. Şimdi en temel stratejiyi öğrenelim:
+mobile-first yaklaşımı.
+3 Mobile-First Yaklaşımı ve Breakpoints
+CSS yazarken iki farklı strateji vardır: Desktop-first (büyükten küçüğe) veya Mobile-
+first (küçükten büyüğe). Modern web geliştirmede mobile-first standart kabul edilir.
+3.1 Mobile-First Nedir?
+Teorik Arka Plan
+Mobile-first yaklaşımda CSS’i önce en küçük ekran (mobil telefon) için yazarsın.
+Ardından min-width media query’leri ile daha büyük ekranlar için kurallar eklersin.
+Mobile-first (doğru):
+1 /* Varsayilan : Mobil (dar ekran ) */
+2 . container {
+3 display : flex ;
+4 flex - direction : column ;
+5 padding : 1rem;
+6 }
+7
+8 /* Tablet ve uzeri (640 px +) */
+9 @media ( min -width : 640 px) {
+4
+--- Page 5 ---
+Web Tasarımı ve Programlama LAB-3
+10 . container {
+11 flex - direction : row ;
+12 padding : 2rem;
+13 }
+14 }
+15
+16 /* Masaustu (1024 px +) */
+17 @media ( min -width : 1024 px) {
+18 . container {
+19 max -width : 1200 px;
+20 margin : 0 auto ;
+21 }
+22 }
+Desktop-first (eski yöntem):
+1 /* Varsayilan : Masaustu */
+2 . container {
+3 display : flex ;
+4 flex - direction : row ;
+5 max -width : 1200 px;
+6 margin : 0 auto ;
+7 }
+8
+9 /* Tablet ve alti (1024 px -) */
+10 @media ( max -width : 1024 px) {
+11 . container { max - width : 100%; }
+12 }
+13
+14 /* Mobil (640 px -) */
+15 @media ( max -width : 640 px) {
+16 . container { flex - direction : column ; }
+17 }
+Derinlemesine Anlama
+Mobile-first neden daha iyidir?
+• Performans: Mobil cihazlar yavaş ağ bağlantısına sahip olabilir. Mobile-first’te
+mobil kullanıcılar yalnızca temel CSS’i indirir; fazla media query kuralları yük-
+lenmez. Desktop-first’te ise mobil cihaz tüm masaüstü kurallarını indirip ardın-
+dan “üzerine yazılan” kuralları da indirir.
+• İçerik önceliği: Dar ekranda en önemli içeriğe odaklanırsın. Büyük ekrana
+geçtikçe ekleme yaparsın (column → row, daha geniş padding, sidebar ekleme).
+“Ekleme” stratejisi, “çıkarma” stratejisinden daha kolay yönetilir.
+• Progresif geliştirme: Temel deneyim herkese sunulur; daha yetenekli cihazlar
+zenginleştirilmiş deneyim alır.
+5
+--- Page 6 ---
+Web Tasarımı ve Programlama LAB-3
+3.2 Breakpoint’ler
+Teorik Arka Plan
+Breakpoint (kırılım noktası), layout’un değiştiği ekran genişliğidir. Sabit bir stan-
+dart yoktur ama yaygın olarak kabul görmüş değerler şunlardır:
+İsim Genişlik Hedef Cihaz
+sm (small) 640px Büyük telefonlar
+md (medium) 768px Tabletler (dikey)
+lg (large) 1024px Tabletler (yatay) / Küçük dizüstü
+xl (extra large) 1280px Masaüstü monitörler
+2xl 1536px Geniş monitörler
+Bu LAB’da 3 ana breakpoint kullanacağız:
+• Mobil: 0–639px (varsayılan, media query yok)
+• Tablet: 640px ve üzeri ( @media (min-width: 640px) )
+• Masaüstü: 1024px ve üzeri ( @media (min-width: 1024px) )
+Dikkat – Sık Yapılan Hatalar
+• Breakpoint’leri cihaz modeline göre değil, içeriğe göre belirle. “iPhone 15
+genişliği 393px” diye sabit değer koymak yerine, içeriğin bozulduğu noktayı bul
+ve orada breakpoint koy.
+• max-width ve min-width query’lerini karıştırma. Mobile-first’te tutarlı ol: her
+zaman min-width kullan.
+• Çok fazla breakpoint eklemek kodu karmaşıklaştırır. Genelde 2–4 breakpoint
+yeterlidir.
+Sırada Ne Var?
+Mobile-first stratejiyi ve breakpoint mantığını kavradık. Şimdi tasarım kararlarını
+merkezi bir yerde toplamamızı sağlayan CSS değişkenlerine (design tokens) ge-
+çelim.
+4 CSS Değişkenleri ve Design Tokens
+Bir projede aynı mavi rengi 47 farklı yerde kullandığını düşün. Müşteri “mavi yerine
+lacivert olsun” dediğinde 47 satırı tek tek bulup değiştirmen gerekir. CSS değişkenleri bu
+sorunu köklü şekilde çözer.
+4.1 CSS Custom Properties Nedir?
+Teorik Arka Plan
+CSS custom properties (özel özellikler), -- ön ekiyle tanımlanan ve var() fonk-
+siyonu ile kullanılan değişkenlerdir. Genelde :root seçicisinde (yani <html> elemen-
+tinde) tanımlanır, böylece tüm sayfada kullanılabilir olur.
+1 :root {
+6
+--- Page 7 ---
+Web Tasarımı ve Programlama LAB-3
+2 /* --- Renk Paleti --- */
+3 -- color - primary : #1 E3A8A ;
+4 -- color - secondary : #2563 EB;
+5 -- color - accent : #7 C3AED ;
+6 -- color -bg: # FFFFFF ;
+7 -- color -text : #1 F2937 ;
+8 -- color - muted : #6 B7280 ;
+9 -- color - surface : # F9FAFB ;
+10 -- color - border : # E5E7EB ;
+11 -- color - error : # DC2626 ;
+12 -- color - success : #16 A34A ;
+13
+14 /* --- Spacing ( Bosluk ) Skalasi --- */
+15 --space -xs: 0.25 rem; /* 4px */
+16 --space -sm: 0.5 rem; /* 8px */
+17 --space -md: 1rem; /* 16 px */
+18 --space -lg: 1.5 rem; /* 24 px */
+19 --space -xl: 2rem; /* 32 px */
+20 --space -2 xl: 3rem; /* 48 px */
+21 --space -3 xl: 4rem; /* 64 px */
+22
+23 /* --- Border Radius --- */
+24 --radius -sm: 4px;
+25 --radius -md: 8px;
+26 --radius -lg: 16 px;
+27 --radius - full : 9999 px;
+28
+29 /* --- Font Aileleri --- */
+30 -- font - sans : system -ui , -apple -system , sans - serif ;
+31 -- font - mono : 'Fira Code ', 'Consolas ', monospace ;
+32
+33 /* --- Font Boyutlari ( Fluid ) --- */
+34 -- text -sm: clamp (0.8 rem , 0.75 rem + 0.25 vw , 0.9 rem);
+35 -- text - base : clamp (1 rem , 0.9 rem + 0.5vw , 1.125 rem);
+36 -- text -lg: clamp (1.125 rem , 1rem + 0.6vw , 1.35 rem);
+37 -- text -xl: clamp (1.25 rem , 1rem + 1.2vw , 1.75 rem);
+38 -- text -2 xl: clamp (1.5 rem , 1rem + 2vw , 2.5 rem);
+39 -- text -3 xl: clamp (2 rem , 1.2 rem + 3vw , 3.5 rem);
+40
+41 /* --- Golge --- */
+42 -- shadow -sm: 0 1px 2px rgba (0 ,0 ,0 ,0.05);
+43 -- shadow -md: 0 4px 6px rgba (0 ,0 ,0 ,0.07);
+44 -- shadow -lg: 0 10 px 15 px rgba (0 ,0 ,0 ,0.1);
+45
+46 /* --- Gecis --- */
+47 -- transition - fast : 150 ms ease ;
+48 -- transition - normal : 300 ms ease ;
+49 }
+Kullanım:
+7
+--- Page 8 ---
+Web Tasarımı ve Programlama LAB-3
+1 body {
+2 font - family : var (-- font - sans );
+3 font - size : var (-- text - base );
+4 color : var (-- color -text );
+5 background - color : var (-- color -bg);
+6 }
+7
+8 . card {
+9 background : var (-- color - surface );
+10 border : 1px solid var (-- color - border );
+11 border - radius : var (--radius -md);
+12 padding : var (--space -lg);
+13 box - shadow : var (-- shadow -sm);
+14 transition : box - shadow var (-- transition - normal );
+15 }
+16
+17 . card :hover {
+18 box - shadow : var (-- shadow -md);
+19 }
+4.2 Design Tokens Kavramı
+Derinlemesine Anlama
+Design tokens , tasarım kararlarının (renk, tipografi, boşluk, gölge vb.) tek bir
+kaynakta tanımlanıp tüm projede tutarlı kullanılmasını sağlayan bir mimari yakla-
+şımdır.
+CSS değişkenleri, design token’ların CSS’teki uygulamasıdır. Büyük projelerde bu
+token’lar JSON formatında tanımlanıp otomatik araçlarla CSS, iOS (Swift), Android
+(Kotlin) gibi platformlara dönüştürülür. Bu LAB’da CSS düzeyinde kalacağız.
+Token’ların faydaları:
+• Tutarlılık: Tüm bileşenler aynı renk/spacing setini kullanır. “Bu buton niye
+farklı mavi?” sorusu ortadan kalkar.
+• Bakım kolaylığı: Renk değiştirmek tek satırlık bir iştir; 47 yeri aramak gerek-
+mez.
+• Tema desteği: Dark mode eklemek, token değerlerini değiştirmek kadar kolay-
+dır.
+• Ekip iletişimi: Tasarımcı ve geliştirici aynı isimleri kullanır
+(--color-primary).
+Uygulama Adımı
+Uygulama-1: Design Token Dosyası Oluştur
+1. Proje klasöründe src/styles/ dizini oluştur (yoksa).
+2. src/styles/tokens.css adında bir dosya oluştur.
+3. Yukarıdaki :root bloğunu bu dosyaya yapıştır ve kendi renk tercihlerine göre
+düzenle.
+8
+--- Page 9 ---
+Web Tasarımı ve Programlama LAB-3
+4. Ana CSS dosyandan ( index.css veya App.css) bu dosyayı import et:
+1 @import './ styles / tokens .css ';
+5. Mevcut CSS’inde sabit renk ve boyut değerleri varsa bunları var(--...) ile
+değiştirmeye başla.
+Dikkat – Sık Yapılan Hatalar
+• CSS değişkeni tanımlarken -- ön eki zorunludur. color-primary geçersizdir;
+--color-primary doğrudur.
+• var() fonksiyonuna fallback (yedek) değer verebilirsin:
+var(--color-primary, #1E3A8A) . Değişken tanımlı değilse yedek değer
+kullanılır.
+• CSS değişkenleri calc() içinde de kullanılabilir: calc(var(--space-md) * 2) .
+• :root’ta tanımlanan değişkenler tüm elementlerde kullanılabilir. Ama bir de-
+ğişkeni belirli bir elemana özel tanımlamak da mümkündür (kapsam daraltma).
+Sırada Ne Var?
+Design token’larımızı tanımladık. Şimdi bu token’lardaki font boyutlarında gördüğü-
+müz clamp() fonksiyonunu ve fluid typography kavramını detaylıca anlayalım.
+5 Fluid Typography
+Geleneksel yaklaşımda yazı boyutlarını media query’ler içinde breakpoint’lere göre değişti-
+rirsin: Mobilde 14px, tablette 16px, masaüstünde 18px. Bu “adımlı” geçişler keskin ve ani
+olur. Fluid typography ise yazı boyutunun ekran genişliğine göre akıcı ve kademesiz
+şekilde ölçeklenmesini sağlar.
+Teorik Arka Plan
+clamp() fonksiyonu:
+1 font - size : clamp ( minimum , tercih -edilen , maksimum );
+• minimum: Font boyutunun düşebileceği en küçük değer.
+• tercih edilen (preferred): Genellikle vw (viewport width) birimi içerir ve ekran
+genişliğiyle orantılı şekilde değişir.
+• maksimum: Font boyutunun çıkabileceği en büyük değer.
+Örnek:
+1 h1 {
+2 /* En az 2rem , en fazla 3.5 rem ,
+3 arada ekran genisligine gore akici */
+4 font - size : clamp (2 rem , 1.2 rem + 3vw , 3.5 rem);
+5 }
+6
+7 p {
+8 font - size : clamp (1 rem , 0.9 rem + 0.5vw , 1.125 rem);
+9 }
+9
+--- Page 10 ---
+Web Tasarımı ve Programlama LAB-3
+Nasıl çalışır?
+Diyelim ki clamp(1rem, 0.9rem + 0.5vw, 1.125rem) kullanıyorsun:
+• 320px genişlikte: 0.9rem + 0.5 × 3.2px = 0.9rem + 1.6px ≈ 1rem → mi-
+nimum sınırda.
+• 768px genişlikte: 0.9rem + 0.5 × 7.68px = 0.9rem + 3.84px ≈ 1.14rem
+→ ama maksimum 1.125rem olduğu için 1.125rem’de durur.
+• Aradaki tüm değerlerde akıcı geçiş olur.
+Uygulama Adımı
+Uygulama-2: Fluid Typography Uygula
+1. tokens.css dosyandaki --text-* değişkenlerini kontrol et.
+2. CSS’inde sabit font-size değerlerini var(--text-*) ile değiştir:
+1 body { font - size : var (-- text - base ); }
+2 h1 { font - size : var (-- text -3 xl); }
+3 h2 { font - size : var (-- text -2 xl); }
+4 h3 { font - size : var (-- text -xl); }
+3. Tarayıcı penceresini yavaşça genişletip daralt. Yazı boyutunun akıcı şekilde de-
+ğiştiğini gözlemle. Media query yazmadan font boyutu uyum sağlıyor!
+Dikkat – Sık Yapılan Hatalar
+• clamp() içinde yalnızca vw kullanma ( font-size: 3vw ). Kullanıcı tarayıcıda
+zoom yaptığında vw değişmez ve yazı büyümez — erişilebilirlik ihlalidir. Her
+zaman rem + vw karışımı kullan.
+• Minimum değeri 1rem’in altına düşürme. 16px altındaki yazı boyutu çoğu kul-
+lanıcı için okunaksızdır.
+• line-height için de göreceli birim kullan: line-height: 1.6 (birimsiz) en
+güvenli seçenektir.
+Sırada Ne Var?
+Fluid typography ile metin boyutlarını akıcı hale getirdik. Şimdi layout’un temel
+taşına geçiyoruz: Flexbox. Tek boyutlu düzenlerin en güçlü aracı.
+6 Flexbox Temelleri
+Flexbox (Flexible Box Layout), elemanları tek bir eksen (yatay veya dikey) boyunca
+hizalamak ve dağıtmak için tasarlanmış CSS layout modülüdür. Navigasyon çubukları,
+toolbar’lar, form satırları ve basit hizalama işlemleri için idealdir.
+Teorik Arka Plan
+Flexbox’ta iki temel kavram vardır:
+• Flex container: display: flex verilen eleman. Çocuklarını (flex item) kontrol
+eder.
+10
+--- Page 11 ---
+Web Tasarımı ve Programlama LAB-3
+• Flex item: Container’ın doğrudan çocuk elemanları. Container’ın kurallarına
+göre yerleşir.
+Container özellikleri:
+1 .flex - container {
+2 display : flex ;
+3
+4 /* Ana eksen yonu */
+5 flex - direction : row ; /* varsayilan : yatay */
+6 /* diger : column , row -reverse , column - reverse */
+7
+8 /* Satirlama ( tasmada ne olacak ?) */
+9 flex -wrap : wrap ; /* tasma olursa alta sar */
+10 /* diger : nowrap ( varsayilan ), wrap - reverse */
+11
+12 /* Ana eksen hizalama */
+13 justify - content : center ;
+14 /* diger : flex -start , flex -end , space -between ,
+15 space -around , space - evenly */
+16
+17 /* Capraz eksen hizalama */
+18 align -items : center ;
+19 /* diger : flex -start , flex -end , stretch ,
+20 baseline */
+21
+22 /* Elemanlar arasi bosluk */
+23 gap : 1rem;
+24 }
+Item özellikleri:
+1 .flex - item {
+2 /* Buyume orani ( fazla alan varsa ne kadar buyusun ) */
+3 flex - grow : 1;
+4
+5 /* Kucalme orani (alan yetersizse ne kadar kuculsun ) */
+6 flex - shrink : 0;
+7
+8 /* Baslangic boyutu */
+9 flex - basis : 200 px;
+10
+11 /* Kisayol : flex -grow flex - shrink flex -basis */
+12 flex : 1 0 200 px;
+13
+14 /* Tek bir item 'in capraz eksen hizalamasi */
+15 align -self : flex -end;
+16
+17 /* Siralama (DOM sirasi degismeden gorsel sira ) */
+18 order : 2;
+19 }
+11
+--- Page 12 ---
+Web Tasarımı ve Programlama LAB-3
+Benzetme ile Anlama
+Flexbox’ı bir elbise askısı gibi düşün. Askı çubuğu (ana eksen) yatay uzanır; üze-
+rindeki elbiseler (flex item’lar) bu çubuk boyunca sıralanır. justify-content, el-
+biseleri çubuğun soluna mı, ortasına mı yoksa eşit aralıklı mı dizileceğini belirler.
+align-items ise elbiselerin üst kenardan mı, ortadan mı yoksa alt kenardan mı ası-
+lacağını kontrol eder.
+Uygulama Adımı
+Uygulama-3: Flex ile Navigasyon Çubuğu
+Portföy sayfandaki <nav> elemanını Flexbox ile yatay bir navigasyon çubuğuna dö-
+nüştür:
+1 /* Navigasyon cubugu */
+2 nav ul {
+3 display : flex ;
+4 list - style : none ;
+5 gap : var (--space -md);
+6 padding : 0;
+7 margin : 0;
+8 }
+9
+10 /* Mobilde dikey yigin */
+11 @media ( max -width : 639 px) {
+12 nav ul {
+13 flex - direction : column ;
+14 align -items : center ;
+15 }
+16 }
+17
+18 /* Header icindeki hizalama : logo sol , nav sag */
+19 header {
+20 display : flex ;
+21 justify - content : space - between ;
+22 align -items : center ;
+23 padding : var (--space -md) var (--space -xl);
+24 }
+Derinlemesine Anlama
+gap vs margin: Hangisini Kullanmalı?
+Elemanlar arası boşluk için eskiden her flex item’a margin-right verilirdi; son ele-
+mana margin-right: 0 koymak gerekiyordu. gap özelliği bu sorunu kökten çözer:
+Yalnızca elemanlar arasına boşluk koyar, başa ve sona koymaz. Modern tarayıcıların
+tamamı Flexbox’ta gap’i destekler. Artık margin ile “son eleman” istisnası yazmaya
+gerek yoktur.
+12
+--- Page 13 ---
+Web Tasarımı ve Programlama LAB-3
+Sırada Ne Var?
+Flexbox ile tek boyutlu düzenleri çözmeyi öğrendik. Peki iki boyutlu düzenler (satır
+ve sütun aynı anda) gerektiğinde ne yaparız? Cevap: CSS Grid .
+7 CSS Grid Temelleri
+CSS Grid , elemanları hem satır hem sütun boyunca aynı anda kontrol etmeyi sağ-
+layan iki boyutlu layout sistemidir. Sayfa genel yapısı, kart düzenleri, galeri ızgaraları ve
+karmaşık layout’lar için idealdir.
+Teorik Arka Plan
+Grid’de üç temel kavram vardır:
+• Grid container: display: grid verilen eleman.
+• Grid item: Container’ın doğrudan çocuk elemanları.
+• Grid track: Bir satır veya sütun. grid-template-columns ve
+grid-template-rows ile tanımlanır.
+Temel Grid özellikleri:
+1 .grid - container {
+2 display : grid ;
+3
+4 /* 3 esit sutun */
+5 grid -template - columns : 1 fr 1fr 1fr ;
+6 /* veya kisaca : */
+7 grid -template - columns : repeat (3, 1 fr );
+8
+9 /* Satir yukseklikleri */
+10 grid -template -rows : auto ;
+11
+12 /* Elemanlar arasi bosluk */
+13 gap : var (--space -lg);
+14
+15 /* Hizalama ( Flexbox 'takine benzer ) */
+16 justify -items : center ; /* yatay hizalama */
+17 align -items : center ; /* dikey hizalama */
+18 }
+fr birimi:
+fr (fraction), kalan boş alanın oransal payıdır. 1fr 2fr 1fr demek: 1. sütun 1 pay,
+2. sütun 2 pay, 3. sütun 1 pay alır (toplam 4 pay).
+repeat() ve minmax() fonksiyonları:
+1 /* 3 esit sutun , her biri en az 200 px */
+2 grid -template - columns : repeat (3, minmax (200 px , 1 fr ));
+3
+4 /* Otomatik sutun sayisi ( responsive grid !) */
+5 grid -template - columns :
+6 repeat (auto -fit , minmax (280 px , 1 fr ));
+13
+--- Page 14 ---
+Web Tasarımı ve Programlama LAB-3
+auto-fit ile minmax(): Tarayıcı, kapsayıcı genişliğine göre kaç sütun sığacağını oto-
+matik hesaplar. Ekran daraldığında sütun sayısı azalır, genişledikçe artar — media
+query bile yazmadan responsive grid elde edersin!
+Benzetme ile Anlama
+CSS Grid’i bir Excel tablosu gibi düşün. Satır ve sütunlardan oluşan bir ızgara
+(grid) tanımlarsın; elemanları bu ızgaranın hücrelerine yerleştirirsin. Bir eleman bir-
+den fazla hücreyi kaplayabilir (birleştirilmiş hücre gibi). Flexbox ise tek satırlık bir
+liste — yalnızca bir yönde düzen kurar.
+Derinlemesine Anlama
+Flexbox mı Grid mi? Hangisini Ne Zaman Kullanmalı?
+• Flexbox: Tek boyutlu düzenler için. Navigasyon çubuğu, buton grubu, form
+satırı, dikey ortalama gibi bir eksen boyunca hizalama.
+• Grid: İki boyutlu düzenler için. Sayfa layout’u, kart ızgarası, galeri, dashboard
+gibi satır ve sütun birlikte gerektiğinde.
+• Birlikte kullanım: Grid ile genel sayfa layout’unu kurar, Grid hücreleri içinde
+Flexbox ile detay hizalama yaparsın. İkisi rakip değil, tamamlayıcıdır.
+Pratik kural: “İçerik dışarı doğru büyüyor mu?” (Kaç eleman olacağı belirsiz, sar-
+malama gerekebilir) → Flexbox. “Dışarıdan içeriye kontrol ediyorum” (ızgara yapısı
+belirli) → Grid.
+Sırada Ne Var?
+Grid’in temellerini öğrendik. Şimdi Flexbox ve Grid’i uygulamalı olarak portföy say-
+famıza entegre edeceğiz: Flex ile nav/toolbar, Grid ile kart düzeni.
+8 Uygulama: Flex ile Nav ve Toolbar
+Bu bölümde Flexbox’ı kullanarak portföy sayfanın header bölümünü responsive bir navi-
+gasyon çubuğuna dönüştüreceğiz.
+Uygulama Adımı
+Uygulama-4: Responsive Header ve Navigasyon
+1 /* ===== HEADER ===== */
+2 header {
+3 display : flex ;
+4 flex -wrap : wrap ;
+5 justify - content : space - between ;
+6 align -items : center ;
+7 padding : var (--space -md) var (--space -lg);
+8 background - color : var (-- color - surface );
+9 border - bottom : 1px solid var (-- color - border );
+10 position : sticky ;
+11 top : 0;
+14
+--- Page 15 ---
+Web Tasarımı ve Programlama LAB-3
+12 z- index : 10;
+13 }
+14
+15 /* Logo / Site adi */
+16 .site - title {
+17 font - size : var (-- text -xl);
+18 font - weight : 700;
+19 color : var (-- color - primary );
+20 }
+21
+22 /* ===== NAV LISTESI ===== */
+23 nav ul {
+24 display : flex ;
+25 flex -wrap : wrap ;
+26 list - style : none ;
+27 gap : var (--space -sm);
+28 padding : 0;
+29 margin : 0;
+30 }
+31
+32 nav a {
+33 display : inline -block ;
+34 padding : var (--space -xs) var (--space -md);
+35 color : var (-- color -text );
+36 text - decoration : none ;
+37 border - radius : var (--radius -md);
+38 transition : background var (-- transition - fast ),
+39 color var (-- transition - fast );
+40 }
+41
+42 nav a: hover ,
+43 nav a: focus {
+44 background - color : var (-- color - primary );
+45 color : var (-- color -bg);
+46 }
+47
+48 /* ===== MOBiLDE DiKEY YIGIN ===== */
+49 @media ( max -width : 639 px) {
+50 header {
+51 flex - direction : column ;
+52 gap : var (--space -sm);
+53 }
+54
+55 nav ul {
+56 flex - direction : column ;
+57 align -items : center ;
+58 width : 100%;
+59 }
+60
+61 nav a {
+15
+--- Page 16 ---
+Web Tasarımı ve Programlama LAB-3
+62 display : block ;
+63 text - align : center ;
+64 width : 100%;
+65 }
+66 }
+Uygulama Adımı
+Uygulama-5: Toolbar (Beceri Etiketleri)
+“Hakkımda” bölümünde kullandığın teknolojileri etiket (tag/badge) şeklinde göster
+— Flexbox ile sarmalanan bir toolbar:
+1 <ul class = "skill -tags " role = "list "
+2 aria - label =" Beceri etiketleri ">
+3 <li >HTML5 </ li >
+4 <li >CSS3 </ li >
+5 <li > JavaScript </ li >
+6 <li >React </ li >
+7 <li > TypeScript </ li >
+8 <li >Git </ li >
+9 </ ul >
+1 .skill - tags {
+2 display : flex ;
+3 flex -wrap : wrap ;
+4 gap : var (--space -sm);
+5 list - style : none ;
+6 padding : 0;
+7 }
+8
+9 .skill - tags li {
+10 background - color : var (-- color - primary );
+11 color : var (-- color -bg);
+12 padding : var (--space -xs) var (--space -md);
+13 border - radius : var (--radius - full );
+14 font - size : var (-- text -sm);
+15 }
+flex-wrap: wrap sayesinde etiketler satıra sığmadığında otomatik olarak alt satıra
+kayar — ekran boyutuna göre düzen kendini ayarlar.
+Sırada Ne Var?
+Flexbox ile navigasyonu ve toolbar’ı responsive yaptık. Şimdi projelerin kartlarını
+Grid ile ızgara düzenine yerleştireceğiz.
+16
+--- Page 17 ---
+Web Tasarımı ve Programlama LAB-3
+9 Uygulama: Grid ile Kart Düzeni
+Portföy sayfandaki “Projelerim” bölümünde proje kartları şu anda dikey olarak alt alta
+sıralanıyor. Grid ile bu kartları responsive bir ızgara düzenine geçireceğiz.
+Uygulama Adımı
+Uygulama-6: Responsive Proje Kartları
+HTML yapısı (LAB-2’den):
+1 <section id= " projeler ">
+2 <h2 > Projelerim </ h2 >
+3 <div class = "project -grid ">
+4 <article class = "project -card ">
+5 <img src= " proje1 .jpg "
+6 alt= "E- Ticaret sitesi anasayfa ekran goruntusu " />
+7 <h3 >E- Ticaret Sitesi </ h3 >
+8 <p> React ve Node .js ile gelistirilmis
+9 tam kapsamli bir e- ticaret uygulamasi .</ p>
+10 <ul class = "skill -tags ">
+11 <li >React </ li >
+12 <li > Node .js </ li >
+13 <li > MongoDB </ li >
+14 </ ul >
+15 </ article >
+16
+17 <article class = "project -card ">
+18 <img src= " proje2 .jpg "
+19 alt= "Blog uygulamasi yazi listesi gorunumu " />
+20 <h3 > Blog Uygulamasi </ h3 >
+21 <p> Kisisel blog platformu .
+22 Markdown destekli yazi editoru .</ p>
+23 <ul class = "skill -tags ">
+24 <li > TypeScript </ li >
+25 <li > Next .js </ li >
+26 </ ul >
+27 </ article >
+28
+29 <article class = "project -card ">
+30 <img src= " proje3 .jpg "
+31 alt= "Hava durumu uygulamasi arayuzu " />
+32 <h3 > Hava Durumu </ h3 >
+33 <p> OpenWeather API ile anlik
+34 hava durumu bilgisi .</ p>
+35 <ul class = "skill -tags ">
+36 <li > JavaScript </ li >
+37 <li >API </ li >
+38 </ ul >
+39 </ article >
+40 </ div >
+41 </ section >
+17
+--- Page 18 ---
+Web Tasarımı ve Programlama LAB-3
+CSS — Grid ile responsive kart düzeni:
+1 /* ===== PROJE GRID ===== */
+2 . project - grid {
+3 display : grid ;
+4 /* Sihirli satir : otomatik responsive grid ! */
+5 grid -template - columns :
+6 repeat (auto -fit , minmax (280 px , 1 fr ));
+7 gap : var (--space -xl);
+8 }
+9
+10 /* ===== PROJE KARTI ===== */
+11 . project - card {
+12 display : flex ;
+13 flex - direction : column ;
+14 background : var (-- color - surface );
+15 border : 1px solid var (-- color - border );
+16 border - radius : var (--radius -md);
+17 overflow : hidden ;
+18 transition : transform var (-- transition - normal ),
+19 box - shadow var (-- transition - normal );
+20 }
+21
+22 . project - card : hover {
+23 transform : translateY (-4 px);
+24 box - shadow : var (-- shadow -lg);
+25 }
+26
+27 /* Kart icindeki gorsel */
+28 . project - card img {
+29 width : 100%;
+30 height : 200 px;
+31 object -fit: cover ;
+32 }
+33
+34 /* Kart icerigi */
+35 . project - card h3 ,
+36 . project - card p,
+37 . project - card .skill - tags {
+38 padding : 0 var (--space -lg);
+39 }
+40
+41 . project - card h3 {
+42 margin -top : var (--space -md);
+43 font - size : var (-- text -lg);
+44 }
+45
+46 . project - card p {
+47 color : var (-- color - muted );
+48 flex - grow : 1; /* icerik farkli uzunlukta olsa
+49 bile kartlarin alt kenari hizali */
+18
+--- Page 19 ---
+Web Tasarımı ve Programlama LAB-3
+50 }
+51
+52 . project - card .skill - tags {
+53 padding - bottom : var (--space -lg);
+54 margin -top : auto ;
+55 }
+Derinlemesine Anlama
+repeat(auto-fit, minmax(280px, 1fr)) Nasıl Çalışır?
+Bu tek satır, media query yazmadan responsive grid sağlar:
+1. Tarayıcı, kapsayıcı genişliğine bakar.
+2. Her sütun en az 280px olmalı — kaç sütun sığar hesaplar.
+3. Kalan boş alanı 1fr ile sütunlara eşit dağıtır.
+4. Ekran daraldığında sütun sayısı 3 → 2 → 1 şeklinde otomatik azalır.
+auto-fit vs auto-fill:
+• auto-fit: Boş sütun varsa daraltır, mevcut elemanlar genişler.
+• auto-fill: Boş sütunları korur, elemanlar genişlemez.
+Çoğu durumda auto-fit istediğin davranışı verir.
+Dikkat – Sık Yapılan Hatalar
+• Kart içindeki görseller object-fit: cover olmadan orantısız şekilde uzar veya
+sıkışır. Görsel boyutu tutarlı olsun diye her zaman object-fit belirle.
+• Grid ile kartları eşit yükseklikte yapmak istiyorsan, kart içinde display:
+flex; flex-direction: column ve açıklama paragrafına flex-grow: 1 ver
+— kartlar dikey olarak eşitlenir.
+• minmax() içindeki minimum değeri çok büyük tutma. 400px minimum, mobilde
+tek sütun bile sığmaz.
+Sırada Ne Var?
+Grid ile kart düzenini kurduk. Şimdi tüm parçaları birleştirip portföy sayfasını 3
+breakpoint’e göre tam responsive hale getireceğiz.
+10 Uygulama: Portföy Sayfasını 3 Breakpoint’e Göre
+Responsive Yap
+Bu bölümde LAB-2’de oluşturduğun portföy sayfasını mobilden masaüstüne kadar 3 farklı
+düzende çalışır hale getireceksin. Bu, tüm LAB-3 bilgilerinin birleştiği ana uygulama
+adımıdır.
+Uygulama Adımı
+Uygulama-7: Responsive Portföy — Tam CSS
+Aşağıdaki CSS’i mobil-first mantığıyla uygula:
+19
+--- Page 20 ---
+Web Tasarımı ve Programlama LAB-3
+1 /* ========================================
+2 MOBIL VARSAYILAN (0 - 639 px )
+3 ======================================== */
+4
+5 /* Genel sifirlama */
+6 *, *:: before , *:: after {
+7 margin : 0;
+8 padding : 0;
+9 box - sizing : border -box ;
+10 }
+11
+12 html {
+13 scroll - behavior : smooth ;
+14 }
+15
+16 body {
+17 font - family : var (-- font - sans );
+18 font - size : var (-- text - base );
+19 line - height : 1.6;
+20 color : var (-- color -text );
+21 background - color : var (-- color -bg);
+22 }
+23
+24 img {
+25 max -width : 100%;
+26 height : auto ;
+27 display : block ;
+28 }
+29
+30 /* Section 'lar arasi bosluk */
+31 section {
+32 padding : var (--space -xl) var (--space -md);
+33 }
+34
+35 /* Section basliklari */
+36 section h2 {
+37 font - size : var (-- text -2 xl);
+38 color : var (-- color - primary );
+39 margin - bottom : var (--space -lg);
+40 text - align : center ;
+41 }
+42
+43 /* Hakkimda : tek sutun , ortalanmis */
+44 .about - content {
+45 display : flex ;
+46 flex - direction : column ;
+47 align -items : center ;
+48 gap : var (--space -lg);
+49 text - align : center ;
+50 }
+20
+--- Page 21 ---
+Web Tasarımı ve Programlama LAB-3
+51
+52 .about - content figure {
+53 max -width : 200 px;
+54 }
+55
+56 .about - content img {
+57 border - radius : var (--radius - full );
+58 aspect - ratio : 1;
+59 object -fit: cover ;
+60 }
+61
+62 /* Iletisim formu */
+63 .form - group {
+64 margin - bottom : var (--space -md);
+65 }
+66
+67 label {
+68 display : block ;
+69 margin - bottom : var (--space -xs);
+70 font - weight : 600;
+71 }
+72
+73 input , textarea , select {
+74 width : 100%;
+75 padding : var (--space -sm) var (--space -md);
+76 border : 1px solid var (-- color - border );
+77 border - radius : var (--radius -md);
+78 font - family : inherit ;
+79 font - size : var (-- text - base );
+80 transition : border - color var (-- transition - fast );
+81 }
+82
+83 input : focus , textarea : focus , select : focus {
+84 border - color : var (-- color - primary );
+85 outline : 2px solid var (-- color - secondary );
+86 outline - offset : 2px;
+87 }
+88
+89 button [ type = " submit "] {
+90 width : 100%;
+91 padding : var (--space -sm) var (--space -lg);
+92 background : var (-- color - primary );
+93 color : var (-- color -bg);
+94 border : none ;
+95 border - radius : var (--radius -md);
+96 font - size : var (-- text - base );
+97 cursor : pointer ;
+98 transition : background var (-- transition - fast );
+99 }
+100
+21
+--- Page 22 ---
+Web Tasarımı ve Programlama LAB-3
+101 button [ type = " submit "]: hover ,
+102 button [ type = " submit "]: focus {
+103 background : var (-- color - secondary );
+104 }
+105
+106 /* Footer */
+107 footer {
+108 text - align : center ;
+109 padding : var (--space -xl) var (--space -md);
+110 background : var (-- color - surface );
+111 border -top : 1px solid var (-- color - border );
+112 color : var (-- color - muted );
+113 font - size : var (-- text -sm);
+114 }
+115
+116 /* ========================================
+117 TABLET (640 px ve uzeri )
+118 ======================================== */
+119 @media ( min -width : 640 px) {
+120 section {
+121 padding : var (--space -2 xl) var (--space -xl);
+122 }
+123
+124 /* Hakkimda : yatay duzen */
+125 .about - content {
+126 flex - direction : row ;
+127 text - align : left ;
+128 align -items : flex - start ;
+129 }
+130
+131 .about - content figure {
+132 flex - shrink : 0;
+133 }
+134
+135 /* Form butonu tam genislik olmaktan cikar */
+136 button [ type = " submit "] {
+137 width : auto ;
+138 }
+139 }
+140
+141 /* ========================================
+142 MASAUSTU (1024 px ve uzeri )
+143 ======================================== */
+144 @media ( min -width : 1024 px) {
+145 /* Icerik genisligi sinirla */
+146 main {
+147 max -width : 1200 px;
+148 margin : 0 auto ;
+149 }
+150
+22
+--- Page 23 ---
+Web Tasarımı ve Programlama LAB-3
+151 section {
+152 padding : var (--space -3 xl) var (--space -xl);
+153 }
+154
+155 /* Proje kartlari en az 3 sutun */
+156 . project - grid {
+157 grid -template - columns : repeat (3, 1 fr );
+158 }
+159 }
+Uygulama Adımı
+Uygulama-8: Ekran Görüntüleri Al
+1. Chrome DevTools (F12) → üst menüde “Toggle device toolbar” simgesi (veya
+Ctrl+Shift+M).
+2. Mobil (375px genişlik) görünümünde tam sayfa ekran görüntüsü al:
+• DevTools açıkken Ctrl+Shift+P (komut paleti) → “Capture full size sc-
+reenshot” yaz → Enter.
+• Dosya adı: screenshot-mobile.png
+3. Tablet (768px genişlik) görünümünde aynı işlemi tekrarla:
+screenshot-tablet.png
+4. Masaüstü (1280px genişlik) görünümünde: screenshot-desktop.png
+5. Her üç dosyayı proje klasöründe screenshots/ dizinine kaydet.
+Dikkat – Sık Yapılan Hatalar
+• DevTools’un responsive modunda width alanına istediğin piksel değerini yaza-
+bilirsin. Hazır cihaz listesinden seçme zorunluluğun yok.
+• Ekran görüntülerinde sayfanın tamamı görünmelidir (scroll dahil). “Capture
+full size screenshot” bunu yapar.
+• CSS’inde px yerine rem ve var(--space-*) kullandığından emin ol. Piksel
+kullanan layout responsive davranmaz.
+Sırada Ne Var?
+Portföy sayfası artık 3 breakpoint’te responsive çalışıyor ve ekran görüntülerini aldık.
+Şimdi “CSS Kararları” notunu yazıp, Git iş akışı ile teslim edeceğiz.
+11 CSS Kararları Notu
+Teslimde ekran görüntülerinin yanı sıra kısa bir “CSS Kararları” notu da isteniyor. Bu
+not, tasarım sürecindeki bilinçli tercihlerini belgelemendir.
+Uygulama Adımı
+Uygulama-9: CSS Kararları Notu Yaz
+23
+--- Page 24 ---
+Web Tasarımı ve Programlama LAB-3
+Proje klasöründe CSS-KARARLARI.md dosyası oluştur (veya README’ye ekle). Aşa-
+ğıdaki başlıklarda kısa açıklamalar yaz:
+1 # CSS Kararlari
+2
+3 ## 1. Breakpoint Secimi
+4 - Neden 640 px ve 1024 px sectim ?
+5 - Icerigim bu noktalarda nasil degisiyor ?
+6
+7 ## 2. Layout Tercihleri
+8 - Header icin neden Flexbox sectim ?
+9 - Proje kartlari icin neden Grid sectim ?
+10 - auto -fit mi auto - fill mi kullandim , neden ?
+11
+12 ## 3. Design Tokens
+13 - Hangi renk paletini sectim ve neden ?
+14 - Spacing skalasini nasil belirledim ?
+15 - Fluid typography icin clamp degerlerini
+16 nasil ayarladim ?
+17
+18 ## 4. Responsive Stratejiler
+19 - Mobile - first yaklasimini nasil uyguladim ?
+20 - Hangi elemanlar breakpoint ' lerde degisiyor ?
+21 - Gorsel boyutlari nasil yonettim ?
+Her madde 2–3 cümle yeterlidir. Amaç, kararların rastgele değil bilinçli olduğunu
+göstermektir.
+Sırada Ne Var?
+CSS kararları notunu da yazdık. Şimdi tüm çalışmayı Git ile kayıt altına alıp Git-
+Hub’a yükleyelim.
+12 Git İş Akışı ve Teslim
+LAB-1 ve LAB-2’de öğrendiğin Git iş akışını bu LAB’da da uygulayacaksın.
+Uygulama Adımı
+Uygulama-10: Git ile Kaydet ve GitHub’a Yükle
+1. Yeni branch aç:
+1 git checkout -b feature / responsive - layout
+2. Adım adım commit at (her mantıksal değişiklik bir commit):
+1 git add src/ styles / tokens .css
+2 git commit -m "feat : add CSS design tokens "
+3
+4 git add src/ styles /
+5 git commit -m "feat : add responsive navigation with Flexbox "
+24
+--- Page 25 ---
+Web Tasarımı ve Programlama LAB-3
+6
+7 git add src/ styles /
+8 git commit -m "feat : add project card grid layout "
+9
+10 git add src/ styles /
+11 git commit -m "feat : implement 3- breakpoint responsive design
+"
+12
+13 git add screenshots /
+14 git commit -m "docs : add mobile / tablet / desktop screenshots "
+15
+16 git add CSS - KARARLARI .md
+17 git commit -m "docs : add CSS decisions documentation "
+3. GitHub’a push et:
+1 git push -u origin feature / responsive - layout
+13 Teslim Kontrol Listesi ve Değerlendirme Rubriği
+Kontrol Listesi
+Teslim öncesi kontrol listesi:
+□ CSS değişkenleri ( :root içinde design tokens) tanımlanmış mı?
+□ Fluid typography ( clamp()) uygulanmış mı?
+□ Navigasyon çubuğu Flexbox ile responsive yapılmış mı?
+□ Proje kartları Grid ile ızgara düzeninde mi?
+□ Mobile-first yaklaşım uygulanmış mı? ( min-width media query’ler)
+□ En az 3 breakpoint tanımlanmış ve çalışıyor mu? (mobil/tablet/masaüstü)
+□ Görseller max-width: 100% ile responsive mi?
+□ <meta name="viewport"> etiketi mevcut mu?
+□ Tab ile gezinme ve focus göstergesi hâlâ çalışıyor mu? (LAB-2 kazanımları bo-
+zulmamış)
+□ 3 ekran görüntüsü (mobil/tablet/masaüstü) alınmış mı?
+□ CSS Kararları notu yazılmış mı?
+□ En az 3 anlamlı commit atılmış ve branch kullanılmış mı?
+□ GitHub’a push edilmiş mi?
+13.1 Değerlendirme Rubriği
+Kriter Puan Açıklama
+CSS değişkenleri (design tokens) tanımlı 10 :root içinde renk, spa-
+cing, radius
+Fluid typography uygulanmış 10 clamp() ile akıcı font
+boyutları
+Flexbox ile nav/toolbar 15 Responsive navigas-
+yon çubuğu
+25
+--- Page 26 ---
+Web Tasarımı ve Programlama LAB-3
+Kriter Puan Açıklama
+Grid ile kart düzeni 15 Responsive proje kart-
+ları ızgarası
+Mobile-first 3 breakpoint 15 Mobil/tablet/masaüstü
+düzenleri çalışıyor
+Görseller responsive 5 max-width: 100%,
+object-fit
+Ekran görüntüleri (3 adet) 10 Mobil, tablet, masa-
+üstü tam sayfa
+CSS Kararları notu 10 Breakpoint, layout,
+token tercihleri açık-
+lanmış
+Git iş akışı (branch + commit) 10 En az 3 anlamlı com-
+mit
+Toplam 100
+14 Kendini Test Et
+Kendini Test Et
+Aşağıdaki sorulara kendi cümlelerinle 2–3 satır cevap yazabiliyor musun? Yazamıyor-
+san ilgili bölümü tekrar oku.
+1. Mobile-first yaklaşım nedir? min-width ve max-width farkı nedir?
+2. Breakpoint nedir ve nasıl belirlenir? İçeriğe göre mi, cihaz modeline
+göre mi?
+3. CSS custom property nasıl tanımlanır ve nasıl kullanılır? var() fonk-
+siyonunun fallback değeri ne işe yarar?
+4. Design token nedir? Neden renk ve spacing değerlerini tek bir yerde
+toplarız?
+5. clamp() fonksiyonunun 3 parametresi nedir? Neden sadece vw kullan-
+mak erişilebilirlik sorununa yol açar?
+6. Flexbox ile Grid arasındaki temel fark nedir? Hangisini ne zaman
+kullanırsın?
+7. justify-content ve align-items arasındaki fark nedir?
+8. repeat(auto-fit, minmax(280px, 1fr)) ne yapar? Neden media qu-
+ery’ye gerek kalmaz?
+9. fr birimi nedir? 1fr 2fr 1fr ne anlama gelir?
+10. gap özelliği neden margin kullanmaktan daha pratiktir?
+15 Ek Kaynaklar ve İleri Okuma
+• Flexbox Rehberi: https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+— CSS-Tricks’in kapsamlı görsel Flexbox rehberi.
+• Grid Rehberi: https://css-tricks.com/snippets/css/complete-guide-grid/
+— CSS-Tricks’in kapsamlı görsel Grid rehberi.
+26
+--- Page 27 ---
+Web Tasarımı ve Programlama LAB-3
+• Flexbox Froggy: https://flexboxfroggy.com — Flexbox öğrenmek için interak-
+tif oyun.
+• Grid Garden: https://cssgridgarden.com — CSS Grid öğrenmek için interaktif
+oyun.
+• Responsive Design (MDN):
+https://developer.mozilla.org/en-US/docs/Learn/CSS/
+CSS_layout/Responsive_Design
+MDN responsive tasarım rehberi.
+• Modern CSS Solutions: https://moderncss.dev — Stephanie Eckles’ın modern
+CSS teknikleri koleksiyonu.
+• Every Layout: https://every-layout.dev — Reusable CSS layout kalıpları.
+• Utopia (Fluid Type): https://utopia.fyi — Fluid typography ve spacing he-
+saplayıcı.
+• Design Tokens (W3C): https://www.w3.org/community/design-tokens/ — De-
+sign token’lar W3C topluluk grubu.
+Web Tasarımı ve Programlama – LAB-3 Föyü
+27
