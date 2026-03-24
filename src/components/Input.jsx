@@ -1,9 +1,9 @@
 export default function Input({
-    label,
+    label = '',
     type = 'text',
-    error,
-    helpText,
-    id,
+    error = '',
+    helpText = '',
+    id = '',
     ...props
 }) {
     return (

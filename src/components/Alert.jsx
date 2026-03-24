@@ -1,9 +1,9 @@
 export default function Alert({
     children,
     variant = 'info',
-    title,
+    title = '',
     dismissible = false,
-    onDismiss,
+    onDismiss = () => {},
     className = ''
 }) {
     const variants = {
